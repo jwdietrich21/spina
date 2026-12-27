@@ -462,7 +462,7 @@ estimated.GD <- function(FT4, FT3)
 estimated.GTT <- function(TSH, T4)
   # TSH in mU/L, T4 in nmol/L
 {
-  stopifnot(TSH >= 0, T4 >= 0);
+  stopifnot((is.na(TSH) | (TSH >= 0)), (is.na(T4) | (T4 >= 0)));
   pico.factor <- 1e12;
   nano.factor <- 1e9;
   alphaT <- 0.1;
@@ -505,7 +505,7 @@ estimated.GTT <- function(TSH, T4)
 estimated.GDTT <- function(T4, T3)
   # T4 and T3 in nmol/L
 {
-  stopifnot(T4 >= 0, T3 >= 0);
+  stopifnot((is.na(T4) | (T4 >= 0)), (is.na(T3) | (T3 >= 0)));
   pico.factor <- 1e12;
   nano.factor <- 1e9;
   TBG <- 3e-7;
@@ -557,7 +557,7 @@ estimated.TTSI <- function(TSH, FT4, lu)
   # TSH in mU/L, FT4 in arbitrary unit
   # lu: upper limit of FT4 reference range, same unit as FT4
 {
-  stopifnot(TSH >= 0, FT4 >= 0, lu > 0);
+  stopifnot((is.na(TSH) | (TSH >= 0)), (is.na(FT4) | (FT4 >= 0)), lu > 0);
   TSH[which(TSH == 0)] = NA;
   ttsi <- 100 * TSH * FT4 / lu;
   return(ttsi);
@@ -593,7 +593,7 @@ estimated.TTSI <- function(TSH, FT4, lu)
 estimated.TSHI <- function(TSH, FT4)
   # TSH in mU/L, FT4 in pmol/L
 {
-  stopifnot(TSH >= 0, FT4 >= 0);
+  stopifnot((is.na(TSH) | (TSH >= 0)), (is.na(FT4) | (FT4 >= 0)));
   beta <- -0.1345;
   TSH[which(TSH == 0)] = NA;
   tshi <- log(TSH) - beta * FT4;
@@ -632,7 +632,7 @@ estimated.TSHI <- function(TSH, FT4)
 estimated.sTSHI <- function(TSH, FT4, mean = 2.7, sd = 0.676)
   # TSH in mU/L, FT4 in pmol/L
 {
-  stopifnot(TSH >= 0, FT4 >= 0);
+  stopifnot((is.na(TSH) | (TSH >= 0)), (is.na(FT4) | (FT4 >= 0)));
   stshi <- (estimated.TSHI(TSH, FT4) - mean) / sd;
   return(stshi);
 }
@@ -671,7 +671,7 @@ estimated.sTSHI <- function(TSH, FT4, mean = 2.7, sd = 0.676)
 estimated.sGD <- function(FT4, FT3, mean = 30, sd = 5)
   # T4 and T3 in nmol/L
 {
-  stopifnot(FT4 >= 0, FT3 >= 0);
+  stopifnot((is.na(FT4) | (FT4 >= 0)), (is.na(FT3) | (FT3 >= 0)));
   sgd <- (estimated.GD(FT4, FT3) - mean) / sd;
   return(sgd);
 }

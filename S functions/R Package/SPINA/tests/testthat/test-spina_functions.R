@@ -102,7 +102,7 @@ test_that("Scenarios 100 to 102 in vector form, length 3",
   expect_length(SPINA.DI(Insulin, Glucose), 3);
 })
 
-test_that("Scenarios 100 to 102 in vector form, length 3",
+test_that("Scenarios 100 to 102 in vector form with NA, length 4",
 {
   Insulin <- c(63.01, 88.77, 20.33, NA);
   Glucose <- c(4.34, 8.18, 9.51, NA);
