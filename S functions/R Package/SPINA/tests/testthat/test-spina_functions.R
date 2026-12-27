@@ -4,8 +4,8 @@
 # Calculate structure parameters of
 # thyroid and insulin-glucose homeostasis
 # in S, including the implementation in R
-# Version 5.1.0 (Cyclone)
-# Last Change 20260905 by J. W. D.
+# Version 5.1.1 (Cyclone)
+# Last Change 20261227 by J. W. D.
 ##########################################
 
 test_that("Scenario 9: SPINA-GT = 4.7 pmol/s, SPINA-GD = 25.22 nmol/s",
@@ -44,6 +44,15 @@ test_that("Scenarios 9 to 11 in vector form, length 3",
   FT3 <- c(4.5, 28, 6.2);
   expect_length(SPINA.GT(TSH, FT4), 3);
   expect_length(SPINA.GD(FT4, FT3), 3)
+})
+
+test_that("Scenarios 9 to 11 in vector form with NA, length 4",
+{
+  TSH <- c(1, 3.24, 0.7, NA);
+  FT4 <- c(16.5, 7.7, 9, NA);
+  FT3 <- c(4.5, 28, 6.2, NA);
+  expect_length(SPINA.GT(TSH, FT4), 4);
+  expect_length(SPINA.GD(FT4, FT3), 4)
 })
 
 test_that("Scenario 13: SPINA-GT = 5.73 pmol/s, SPINA-GD = 36.12 nmol/s, TSHI = -0.91, TTSI = 4",
@@ -91,4 +100,13 @@ test_that("Scenarios 100 to 102 in vector form, length 3",
   expect_length(SPINA.GBeta(Insulin, Glucose), 3);
   expect_length(SPINA.GR(Insulin, Glucose), 3);
   expect_length(SPINA.DI(Insulin, Glucose), 3);
+})
+
+test_that("Scenarios 100 to 102 in vector form, length 3",
+{
+  Insulin <- c(63.01, 88.77, 20.33, NA);
+  Glucose <- c(4.34, 8.18, 9.51, NA);
+  expect_length(SPINA.GBeta(Insulin, Glucose), 4);
+  expect_length(SPINA.GR(Insulin, Glucose), 4);
+  expect_length(SPINA.DI(Insulin, Glucose), 4);
 })

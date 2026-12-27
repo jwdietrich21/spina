@@ -1,15 +1,15 @@
 ##########################################
 # SPINA functions
 # Calculate structure parameters of
-# thyroid and insulin-glucose homeostasis 
+# thyroid and insulin-glucose homeostasis
 # in S, including the implementation in R
-# Version 5.1.0 (Cyclone)
-# Last Change 20260621 by J. W. D.
+# Version 5.1.1 (Cyclone)
+# Last Change 20261227 by J. W. D.
 ##########################################
 
 if (Sys.info()[["sysname"]] == "Darwin" | Sys.info()[["machine"]] == "Macintosh")
 {
-if (sys.parent() < 4) is.standalone <- TRUE else is.standalone <- FALSE; 
+if (sys.parent() < 4) is.standalone <- TRUE else is.standalone <- FALSE;
 # running as stand-alone script?
 } else if (sys.parent() == 0) is.standalone <- TRUE else is.standalone <- FALSE;
 # Test scenarios are only run in standalone situation
@@ -17,7 +17,7 @@ if (sys.parent() < 4) is.standalone <- TRUE else is.standalone <- FALSE;
 Insulin.conversion.factor <- 6;  # A Voelund 1993, L. Heinemann 2010
 Glucose.conversion.factor <- 18; # derived from molar mass
 
-SPINA.GBeta <- function(Insulin, Glucose) 
+SPINA.GBeta <- function(Insulin, Glucose)
 # Insulin expected in pmol/l, Glucose in mmol/l
 {
   pico.factor <- 1e12;
@@ -25,23 +25,23 @@ SPINA.GBeta <- function(Insulin, Glucose)
   betaI <- 3.4e-3;
   alphaI <- 0.2;
   dBeta <- 7e-3;
-  GBeta <- pico.factor * betaI * Insulin / pico.factor * (dBeta + Glucose /   
+  GBeta <- pico.factor * betaI * Insulin / pico.factor * (dBeta + Glucose /
     mili.factor) / (alphaI * Glucose / mili.factor);
   return(GBeta);
 }
 
-SPINA.GR <- function(Insulin, Glucose) 
+SPINA.GR <- function(Insulin, Glucose)
 # Insulin in pmol/l, Glucose in mmol/l
 {
   pico.factor <- 1e12;
   mili.factor <- 1e3;
   alphaG <- 0.11;
-  betaG <- 7.1e-4; 
+  betaG <- 7.1e-4;
   P0 <- 150e-6;
   DR <- 1.6e-9;
   GE <- 50;
-  GR <- alphaG * P0 * (DR + Insulin / pico.factor) / (betaG * GE * Insulin / 
-    pico.factor * Glucose / mili.factor) - DR / (GE * Insulin / pico.factor) 
+  GR <- alphaG * P0 * (DR + Insulin / pico.factor) / (betaG * GE * Insulin /
+    pico.factor * Glucose / mili.factor) - DR / (GE * Insulin / pico.factor)
     - 1 / GE;
   return(GR);
 }
@@ -77,7 +77,7 @@ QUICKI <- function(Insulin, Glucose) # Insulin in pmol/l, Glucose in mmol/l
   return(QUICKI);
 }
 
-estimated.GT <- function(TSH, FT4) 
+estimated.GT <- function(TSH, FT4)
 # TSH in mU/l, FT4 in pmol/l
 {
   pico.factor <- 1e12;
@@ -95,7 +95,7 @@ estimated.GT <- function(TSH, FT4)
   return(GT);
 }
 
-estimated.GD <- function(FT4, FT3) 
+estimated.GD <- function(FT4, FT3)
 # FT4 and FT3 in pmol/l
 {
   pico.factor <- 1e12;
@@ -104,7 +104,7 @@ estimated.GD <- function(FT4, FT3)
   k30 <- 2e9;
   alpha31 <- 0.026;
   beta31 <- 8e-6;
-  kM1 <- 5e-7;       
+  kM1 <- 5e-7;
   FT4[which(FT4 == 0)] = NA;
   FT3 <- FT3 / pico.factor;
   FT4 <- FT4 / pico.factor;
@@ -113,7 +113,7 @@ estimated.GD <- function(FT4, FT3)
   return(GD);
 }
 
-estimated.GTT <- function(TSH, T4) 
+estimated.GTT <- function(TSH, T4)
 # TSH in mU/l, T4 in nmol/l
 {
   pico.factor <- 1e12;
@@ -127,7 +127,7 @@ estimated.GTT <- function(TSH, T4)
   return(GT);
 }
 
-estimated.GDTT <- function(T4, T3) 
+estimated.GDTT <- function(T4, T3)
 # T4 and T3 in nmol/l
 {
   pico.factor <- 1e12;
@@ -139,7 +139,7 @@ estimated.GDTT <- function(T4, T3)
   k42 <- 2e8;
   alpha31 <- 0.026;
   beta31 <- 8e-6;
-  kM1 <- 5e-7;       
+  kM1 <- 5e-7;
   T4[which(T4 == 0)] = NA;
   T3 <- T3 / pico.factor;
   T4 <- T4 / pico.factor;
@@ -148,7 +148,7 @@ estimated.GDTT <- function(T4, T3)
   return(GD);
 }
 
-estimated.TTSI <- function(TSH, FT4, lu) 
+estimated.TTSI <- function(TSH, FT4, lu)
 # TSH in mU/l, FT4 in arbitrary unit
 # lu: upper limit of FT4 reference range, same unit as FT4
 {
@@ -157,7 +157,7 @@ estimated.TTSI <- function(TSH, FT4, lu)
   return(ttsi);
 }
 
-estimated.TSHI <- function(TSH, FT4) 
+estimated.TSHI <- function(TSH, FT4)
 # TSH in mU/l, FT4 in pmol/l
 {
   beta <- -0.1345;
@@ -166,14 +166,14 @@ estimated.TSHI <- function(TSH, FT4)
   return(tshi);
 }
 
-estimated.sTSHI <- function(TSH, FT4, mean = 2.7, sd = 0.676) 
+estimated.sTSHI <- function(TSH, FT4, mean = 2.7, sd = 0.676)
 # TSH in mU/l, FT4 in pmol/l
 {
   stshi <- (estimated.TSHI(TSH, FT4) - mean) / sd;
   return(stshi);
 }
 
-estimated.sGD <- function(FT4, FT3, mean = 30, sd = 5) 
+estimated.sGD <- function(FT4, FT3, mean = 30, sd = 5)
 # T4 and T3 in nmol/l
 {
   sgd <- (estimated.GD(FT4, FT3) - mean) / sd;
@@ -188,58 +188,58 @@ SPINA.GTT <- function(TSH, T4) estimated.GTT(TSH, T4);
 SPINA.GDTT <- function(T4, T3) estimated.GDTT(T4, T3);
 SPINA.sGD <- function(FT4, FT3, mean = 30, sd = 5) estimated.sGD(FT4, FT3, mean, sd);
 
-if (is.standalone) 
+if (is.standalone)
 # print if executed as stand-alone script only
 {
   # Test scenarios:
-  
+
   cat("\nTest Scenarios:\n");
-  
+
   cat("\nScenario 9: GT = 4.7 pmol/s, GD = 25.22 nmol/s:\n");
   TSH <- 1;
   FT4 <- 16.5;
   FT3 <- 4.5;
-  
+
   print(paste("GT^:", SPINA.GT(TSH, FT4)));
   print(paste("GD^:", SPINA.GD(FT4, FT3)));
   print(paste("sGD^:", SPINA.sGD(FT4, FT3)));
-  
+
   cat("\nScenario 10: GT = 1.08 pmol/s, GD = 336.2 nmol/s:\n");
   TSH <- 3.24;
   FT4 <- 7.7;
   FT3 <- 28;
-  
+
   print(paste("GT^:", SPINA.GT(TSH, FT4)));
   print(paste("GD^:", SPINA.GD(FT4, FT3)));
   print(paste("sGD^:", SPINA.sGD(FT4, FT3)));
-  
+
   cat("\nScenario 11: GT = 3.37 pmol/s, GD = 63.7 nmol/s:\n");
   TSH <- 0.7;
   FT4 <- 9;
   FT3 <- 6.2;
-  
+
   print(paste("GT^:", SPINA.GT(TSH, FT4)));
   print(paste("GD^:", SPINA.GD(FT4, FT3)));
   print(paste("sGD^:", SPINA.sGD(FT4, FT3)));
-  
+
   cat("\nScenarios 9 to 11 in vector form:\n");
   TSH <- c(1, 3.24, 0.7);
   FT4 <- c(16.5, 7.7, 9);
   FT3 <- c(4.5, 28, 6.2);
-  
+
   print(paste("GT^:", SPINA.GT(TSH, FT4)));
   print(paste("GD^:", SPINA.GD(FT4, FT3)));
   print(paste("sGD^:", SPINA.sGD(FT4, FT3)));
-  
+
   cat("\nEvaluate pituitary function with TTSI, TSHI and sTSHI:\n");
   TSH <- c(21.97, 1.82, 0.29);
   FT4 <- c(6, 8, 8); # ng/l, upper limit of reference range: 20 ng/l
   print(paste("TTSI:", estimated.TTSI(TSH, FT4, 20)));
   print(paste("Jostel's TSHI:", estimated.TSHI(TSH, FT4 * 1.287)));
   print(paste("sTSHI:", estimated.sTSHI(TSH, FT4 * 1.287)));
-  
+
   cat("\n")
-  
+
   cat("\nScenario 100: GBeta = 2.8 pmol/s. GR = 2.3 mol/s:\n");
   Insulin <- 63.01;
   Glucose <- 4.34;
@@ -297,7 +297,7 @@ if (is.standalone)
 # CR.6, CR.2, CR.0: conversion ratio from 6-compartment, 2-compartment and noncompartmental model
 
 t3.mc <- data.frame(
-Sex = c("m", "f", "m", "m", "m", "m", "m", "m", "f", "m", "f", "m", "f", "f"), 
+Sex = c("m", "f", "m", "m", "m", "m", "m", "m", "f", "m", "f", "m", "f", "f"),
 Age = c(54, 43, 31, 65, 44, 26, 27, 19, 53, 36, 48, 20, 44, 59),
 Body.Mass = c(83, 68.5, 83, 69, 75, 73, 82, 63, 66.5, 72, 53, 65.5, 63, 60),
 BSA = c(2.02, 1.7, 2.02, 1.73, 1.8, 1.9, 1.98, 1.8, 1.69, 1.81, 1.49, 1.79, 1.75, 1.57),
@@ -311,7 +311,7 @@ FT4.SI = c(10.1, 10.5, 8.8, 13.1, 11.1, 8.8, 10.2, 8.9, 6.9, 9, 10.5, 10.4, 11.8
 FT3 = c(4.3, 5.7, 4.3, 4.4, 3.5, 3.4, 4.1, 4.1, 3.6, 2.6, 3.8, 4.1, 5, 4.3),
 FT3.SI = c(4.3, 5.7, 4.3, 4.4, 3.5, 3.4, 4.1, 4.1, 3.6, 2.6, 3.8, 4.1, 5, 4.3) * 1.54,
 TSH = c(1.2, 1.4, 1, 1.8, 1.5, 1.5, 2, 1.9, 1.4, 1.8, 1.1, 1.3, 2, 1.5),
-SR.T4 = c(44.5, 55.5, 45.3, 59.3, 59.2, 41.5, 50.9, 57.7, 54.3, 51.8, 76.5, 61.1, 65.7, 62.9), 
+SR.T4 = c(44.5, 55.5, 45.3, 59.3, 59.2, 41.5, 50.9, 57.7, 54.3, 51.8, 76.5, 61.1, 65.7, 62.9),
 SR.T3 = c(1.98, 4.45, 7.05, 3.14, 5.95, 5.31, 3.51, 4.15, 0.91, 1.4, 2.89, 2.47, 2.64, 0.88),
 CR.F.mean = c(12.3, 6.71, 8.73, 9.32, 8.75, 9.14, 10.6, 9.35, 7.9, 12.6, 13.1, 17.3, 14.5, 9.07),
 CR.S.mean = c(3.7, 1.11, 1.06, 0.18, 1.2, 0.52, 0.4, 6.74, 3.39, 0.38, 1.55, 2.02, 2.37, 3.64),
@@ -370,24 +370,24 @@ write.csv(vellore, file = res);
 #    Differential Diagnosis and Clinical Research. Front Endocrinol (Lausanne). 2016 Jun
 #    9;7:57. doi 10.3389/fendo.2016.00057. PMID 27375554; PMCID PMC4899439.
 
-# 2. Dietrich JW, Dasgupta R, Anoop S, Jebasingh F, Kurian ME, Inbakumari M, Boehm BO, 
+# 2. Dietrich JW, Dasgupta R, Anoop S, Jebasingh F, Kurian ME, Inbakumari M, Boehm BO,
 #    Thomas N. SPINA Carb: a simple mathematical model supporting fast in-vivo estimation
-#    of insulin sensitivity and beta cell function. Sci Rep. 2022 Oct 21;12(1):17659. 
+#    of insulin sensitivity and beta cell function. Sci Rep. 2022 Oct 21;12(1):17659.
 #    doi 10.1038/s41598-022-22531-3. PMID 36271244; PMCID PMC9587026.
 
-# 3. Heinemann L. Insulin assay standardization: leading to measures of insulin 
-#    sensitivity and secretion for practical clinical care: response to Staten et al. 
-#    Diabetes Care. 2010 Jun;33(6):e83; author reply e84. doi: 10.2337/dc10-0034. PMID: 
+# 3. Heinemann L. Insulin assay standardization: leading to measures of insulin
+#    sensitivity and secretion for practical clinical care: response to Staten et al.
+#    Diabetes Care. 2010 Jun;33(6):e83; author reply e84. doi: 10.2337/dc10-0034. PMID:
 #    20508228.
 
 # 4. Pilo A, Iervasi G, Vitek F, Ferdeghini M, Cazzuola F, Bianchi R. Thyroidal and
-#    peripheral production of 3,5,3'-triiodothyronine in humans by multicompartmental 
+#    peripheral production of 3,5,3'-triiodothyronine in humans by multicompartmental
 #    analysis. Am J Physiol. 1990 Apr;258(4 Pt 1):E715-26. PMID 2333963.
 
-# 5. Voelund A. Conversion of insulin units to SI units. Am J Clin Nutr. 1993 
+# 5. Voelund A. Conversion of insulin units to SI units. Am J Clin Nutr. 1993
 #    Nov;58(5):714-5. doi: 10.1093/ajcn/58.5.714. PMID: 8237884.
 
-# 6. Dietrich JW, Abood A, Dasgupta R, Anoop S, Jebasingh FK, Spurgeon R, Thomas N, 
-#    Boehm BO. A novel simple disposition index (SPINA-DI) from fasting insulin and 
-#    glucose concentration as a robust measure of carbohydrate homeostasis. J Diabetes. 
+# 6. Dietrich JW, Abood A, Dasgupta R, Anoop S, Jebasingh FK, Spurgeon R, Thomas N,
+#    Boehm BO. A novel simple disposition index (SPINA-DI) from fasting insulin and
+#    glucose concentration as a robust measure of carbohydrate homeostasis. J Diabetes.
 #    2024 Jan 2. doi: 10.1111/1753-0407.13525. PMID: 38169110.

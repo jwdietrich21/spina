@@ -3,8 +3,8 @@
 # Calculate structure parameters of
 # thyroid and insulin-glucose homeostasis
 # in S, including the implementation in R
-# Version 5.1.0 (Cyclone)
-# Last Change 20260905 by J. W. D.
+# Version 5.1.1 (Cyclone)
+# Last Change 20261227 by J. W. D.
 ##########################################
 
 Insulin.conversion.factor <- 6;  # A Voelund 1993, L. Heinemann 2010
@@ -120,7 +120,7 @@ NULL
 #'
 #' @examples
 #' SPINA.GBeta(63.01, 4.34)
-#' @author Johannes W. Dietrich, Eleni Karamitrou, Bernhard O. Boehm
+#' @author Johannes W. Dietrich, Bernhard O. Boehm
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Dasgupta R, Anoop S, Jebasingh F, Kurian ME, Inbakumari M, Boehm BO, Thomas N. SPINA Carb: a simple mathematical model supporting fast in-vivo estimation of insulin sensitivity and beta cell function. Sci Rep. 2022 Oct 21;12(1):17659. doi: 10.1038/s41598-022-22531-3. PMID: 36271244; PMCID: PMC9587026.
@@ -134,7 +134,7 @@ NULL
 SPINA.GBeta <- function(Insulin, Glucose)
   # Insulin expected in pmol/L, Glucose in mmol/L
 {
-  stopifnot(Insulin >= 0, Glucose >= 0);
+  stopifnot((is.na(Insulin) | Insulin >= 0), (is.na(Glucose) | (Glucose >= 0)));
   pico.factor <- 1e12;
   mili.factor <- 1e3
   betaI <- 3.4e-3;
@@ -163,7 +163,7 @@ SPINA.GBeta <- function(Insulin, Glucose)
 #'
 #' @examples
 #' SPINA.GR(63.01, 4.34)
-#' @author Johannes W. Dietrich, Eleni Karamitrou, Bernhard O. Boehm
+#' @author Johannes W. Dietrich, Bernhard O. Boehm
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Dasgupta R, Anoop S, Jebasingh F, Kurian ME, Inbakumari M, Boehm BO, Thomas N. SPINA Carb: a simple mathematical model supporting fast in-vivo estimation of insulin sensitivity and beta cell function. Sci Rep. 2022 Oct 21;12(1):17659. doi: 10.1038/s41598-022-22531-3. PMID: 36271244; PMCID: PMC9587026.
@@ -177,7 +177,7 @@ SPINA.GBeta <- function(Insulin, Glucose)
 SPINA.GR <- function(Insulin, Glucose)
   # Insulin in pmol/L, Glucose in mmol/L
 {
-  stopifnot(Insulin >= 0, Glucose >= 0);
+  stopifnot((is.na(Insulin) | Insulin >= 0), (is.na(Glucose) | (Glucose >= 0)));
   pico.factor <- 1e12;
   mili.factor <- 1e3;
   alphaG <- 0.11;
@@ -208,7 +208,7 @@ SPINA.GR <- function(Insulin, Glucose)
 #'
 #' @examples
 #' SPINA.DI(63.01, 4.34)
-#' @author Johannes W. Dietrich, Eleni Karamitrou, Bernhard O. Boehm
+#' @author Johannes W. Dietrich, Bernhard O. Boehm
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Dasgupta R, Anoop S, Jebasingh F, Kurian ME, Inbakumari M, Boehm BO, Thomas N. SPINA Carb: a simple mathematical model supporting fast in-vivo estimation of insulin sensitivity and beta cell function. Sci Rep. 2022 Oct 21;12(1):17659. doi: 10.1038/s41598-022-22531-3. PMID: 36271244; PMCID: PMC9587026.
@@ -239,7 +239,7 @@ SPINA.DI <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 #'
 #' @examples
 #' HOMA.IR(63.01, 4.34)
-#' @author Johannes W. Dietrich, Eleni Karamitrou, Bernhard O. Boehm
+#' @author Johannes W. Dietrich, Bernhard O. Boehm
 #' @details This function is able to do vectorised calculations.
 #' @note
 #' The software functions described in this document are intended for research use only.
@@ -248,7 +248,7 @@ SPINA.DI <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 
 HOMA.IR <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 {
-  stopifnot(Insulin >= 0, Glucose >= 0);
+  stopifnot((is.na(Insulin) | Insulin >= 0), (is.na(Glucose) | (Glucose >= 0)));
   IR <- Glucose * Insulin / Insulin.conversion.factor / 22.5;
   return(IR);
 }
@@ -267,7 +267,7 @@ HOMA.IR <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 #'
 #' @examples
 #' HOMA.Beta(63.01, 4.34)
-#' @author Johannes W. Dietrich, Eleni Karamitrou, Bernhard O. Boehm
+#' @author Johannes W. Dietrich, Bernhard O. Boehm
 #' @details This function is able to do vectorised calculations.
 #' @note
 #' The software functions described in this document are intended for research use only.
@@ -276,7 +276,7 @@ HOMA.IR <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 
 HOMA.Beta <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 {
-  stopifnot(Insulin >= 0, Glucose >= 0);
+  stopifnot((is.na(Insulin) | Insulin >= 0), (is.na(Glucose) | (Glucose >= 0)));
   Beta <- rep(NA, times = length(Insulin));
   Beta[which(Glucose > 3.5)] <- 20 * Insulin[which(Glucose > 3.5)] / Insulin.conversion.factor / (Glucose[which(Glucose > 3.5)] - 3.5);
   return(Beta);
@@ -296,7 +296,7 @@ HOMA.Beta <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 #'
 #' @examples
 #' HOMA.IS(63.01, 4.34)
-#' @author Johannes W. Dietrich, Eleni Karamitrou, Bernhard O. Boehm
+#' @author Johannes W. Dietrich, Bernhard O. Boehm
 #' @details This function is able to do vectorised calculations.
 #' @note
 #' The software functions described in this document are intended for research use only.
@@ -305,7 +305,7 @@ HOMA.Beta <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 
 HOMA.IS <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 {
-  stopifnot(Insulin >= 0, Glucose >= 0);
+  stopifnot((is.na(Insulin) | Insulin >= 0), (is.na(Glucose) | (Glucose >= 0)));
   IS <- 1 / HOMA.IR(Insulin, Glucose);
   return(IS);
 }
@@ -323,7 +323,7 @@ HOMA.IS <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 #'
 #' @examples
 #' QUICKI(63.01, 4.34)
-#' @author Johannes W. Dietrich, Eleni Karamitrou, Bernhard O. Boehm
+#' @author Johannes W. Dietrich, Bernhard O. Boehm
 #' @details This function is able to do vectorised calculations.
 #' @note
 #' The software functions described in this document are intended for research use only.
@@ -332,7 +332,7 @@ HOMA.IS <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 
 QUICKI <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 {
-  stopifnot(Insulin >= 0, Glucose >= 0);
+  stopifnot((is.na(Insulin) | Insulin >= 0), (is.na(Glucose) | (Glucose >= 0)));
   QUICKI <- 1 / (log10(Insulin / Insulin.conversion.factor) + log10(Glucose * Glucose.conversion.factor));
   return(QUICKI);
 }
@@ -353,7 +353,7 @@ QUICKI <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 #'
 #' @examples
 #' estimated.GT(1.0, 16.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations. See [SPINA.GT] for a an implementation
 #' with a more modern nomenclature.
 #' @references
@@ -368,7 +368,7 @@ QUICKI <- function(Insulin, Glucose) # Insulin in pmol/L, Glucose in mmol/L
 estimated.GT <- function(TSH, FT4)
   # TSH in mU/L, FT4 in pmol/L
 {
-  stopifnot(TSH >= 0, FT4 >= 0);
+  stopifnot((is.na(TSH) | (TSH >= 0)), (is.na(FT4) | (FT4 >= 0)));
   pico.factor <- 1e12;
   alphaT <- 0.1;
   betaT <- 1.1e-6;
@@ -400,7 +400,7 @@ estimated.GT <- function(TSH, FT4)
 #'
 #' @examples
 #' estimated.GD(16.5, 4.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations. See [SPINA.GD] for a an implementation
 #' with a more modern nomenclature.
 #' @references
@@ -415,7 +415,7 @@ estimated.GT <- function(TSH, FT4)
 estimated.GD <- function(FT4, FT3)
   # FT4 and FT3 in pmol/L
 {
-  stopifnot(FT4 >= 0, FT3 >= 0);
+  stopifnot((is.na(FT4) | (FT4 >= 0)), (is.na(FT3) | (FT3 >= 0)));
   pico.factor <- 1e12;
   nano.factor <- 1e9;
   TBG <- 3e-7;
@@ -447,7 +447,7 @@ estimated.GD <- function(FT4, FT3)
 #'
 #' @examples
 #' estimated.GTT(1.0, 90)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations. See [SPINA.GTT] for a an implementation
 #' with a more modern nomenclature.
 #' @references
@@ -490,7 +490,7 @@ estimated.GTT <- function(TSH, T4)
 #'
 #' @examples
 #' estimated.GDTT(90, 2.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations. See [SPINA.GDTT] for a an implementation
 #' with a more modern nomenclature.
 #' @references
@@ -539,7 +539,7 @@ estimated.GDTT <- function(T4, T3)
 #'
 #' @examples
 #' estimated.TTSI(1.0, 16.5, 18)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Landgrafe G, Fotiadou EH. TSH and Thyrotropic Agonists: Key Actors in Thyroid Homeostasis. J Thyroid Res. 2012;2012:351864. doi: 10.1155/2012/351864. Epub 2012 Dec 30. PMID: 23365787; PMCID: PMC3544290.
@@ -576,7 +576,7 @@ estimated.TTSI <- function(TSH, FT4, lu)
 #'
 #' @examples
 #' estimated.TSHI(1.0, 16.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Landgrafe G, Fotiadou EH. TSH and Thyrotropic Agonists: Key Actors in Thyroid Homeostasis. J Thyroid Res. 2012;2012:351864. doi: 10.1155/2012/351864. Epub 2012 Dec 30. PMID: 23365787; PMCID: PMC3544290.
@@ -615,7 +615,7 @@ estimated.TSHI <- function(TSH, FT4)
 #'
 #' @examples
 #' estimated.sTSHI(1.0, 16.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Landgrafe G, Fotiadou EH. TSH and Thyrotropic Agonists: Key Actors in Thyroid Homeostasis. J Thyroid Res. 2012;2012:351864. doi: 10.1155/2012/351864. Epub 2012 Dec 30. PMID: 23365787; PMCID: PMC3544290.
@@ -656,7 +656,7 @@ estimated.sTSHI <- function(TSH, FT4, mean = 2.7, sd = 0.676)
 #'
 #' @examples
 #' estimated.sGD(16.5, 4.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations. See [SPINA.sGD] for a an implementation
 #' with a more modern nomenclature.
 #' @references
@@ -694,7 +694,7 @@ estimated.sGD <- function(FT4, FT3, mean = 30, sd = 5)
 #'
 #' @examples
 #' SPINA.GT(1.0, 16.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Landgrafe G, Fotiadou EH. TSH and Thyrotropic Agonists: Key Actors in Thyroid Homeostasis. J Thyroid Res. 2012;2012:351864. doi: 10.1155/2012/351864. Epub 2012 Dec 30. PMID: 23365787; PMCID: PMC3544290.
@@ -723,7 +723,7 @@ SPINA.GT <- function(TSH, FT4) estimated.GT(TSH, FT4);
 #'
 #' @examples
 #' SPINA.GD(16.5, 4.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Landgrafe G, Fotiadou EH. TSH and Thyrotropic Agonists: Key Actors in Thyroid Homeostasis. J Thyroid Res. 2012;2012:351864. doi: 10.1155/2012/351864. Epub 2012 Dec 30. PMID: 23365787; PMCID: PMC3544290.
@@ -752,7 +752,7 @@ SPINA.GD <- function(FT4, FT3) estimated.GD(FT4, FT3);
 #'
 #' @examples
 #' SPINA.GTT(1.0, 90)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Landgrafe G, Fotiadou EH. TSH and Thyrotropic Agonists: Key Actors in Thyroid Homeostasis. J Thyroid Res. 2012;2012:351864. doi: 10.1155/2012/351864. Epub 2012 Dec 30. PMID: 23365787; PMCID: PMC3544290.
@@ -781,7 +781,7 @@ SPINA.GTT <- function(TSH, T4) estimated.GTT(TSH, T4);
 #'
 #' @examples
 #' SPINA.GDTT(90, 2.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Landgrafe G, Fotiadou EH. TSH and Thyrotropic Agonists: Key Actors in Thyroid Homeostasis. J Thyroid Res. 2012;2012:351864. doi: 10.1155/2012/351864. Epub 2012 Dec 30. PMID: 23365787; PMCID: PMC3544290.
@@ -813,7 +813,7 @@ SPINA.GDTT <- function(T4, T3) estimated.GDTT(T4, T3);
 #'
 #' @examples
 #' SPINA.sGD(16.5, 4.5)
-#' @author Johannes W. Dietrich, Eleni Karamitrou
+#' @author Johannes W. Dietrich
 #' @details This function is able to do vectorised calculations.
 #' @references
 #' Dietrich JW, Landgrafe G, Fotiadou EH. TSH and Thyrotropic Agonists: Key Actors in Thyroid Homeostasis. J Thyroid Res. 2012;2012:351864. doi: 10.1155/2012/351864. Epub 2012 Dec 30. PMID: 23365787; PMCID: PMC3544290.
