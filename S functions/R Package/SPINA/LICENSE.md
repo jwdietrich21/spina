@@ -1,4 +1,4 @@
-YEAR: 1994-2026
+YEAR: 1994-2027
 COPYRIGHT HOLDER: Prof. Dr. med. Johannes W. Dietrich, MLS
 ORGANIZATION: Klinikum der Universitaet Muenchen, Universitaetsklinikum Ulm, and Ruhr-Universitaet Bochum
 
@@ -29,7 +29,7 @@ http://spina.medical-cybernetics.de
 
 **BSD License**
 
-Copyright (c) 1994-2026, Prof. Dr. med. Johannes W. Dietrich, MLS, Klinikum der Universitaet Muenchen, Universitaetsklinikum Ulm, Universitaetsklinikum Bergmannsheil and Katholisches Klinikum Bochum, Ruhr-Universitaet Bochum.
+Copyright (c) 1994-2027, Prof. Dr. med. Johannes W. Dietrich, MLS, Klinikum der Universitaet Muenchen, Universitaetsklinikum Ulm, Universitaetsklinikum Bergmannsheil and Katholisches Klinikum Bochum, Ruhr-Universitaet Bochum.
 
 All rights reserved.
 

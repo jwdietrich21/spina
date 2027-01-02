@@ -1,7 +1,7 @@
 Package: SPINA
 Type: Package
 Version: 5.1.1
-Date: 2026-12-27
+Date: 2027-01-02
 Title: Structure Parameter Inference Approach
 Authors@R: 
     c(person("Johannes W.", "Dietrich", 
@@ -17,7 +17,6 @@ Description: SPINA (Structure Parameter Inference Approach) is a methodology to 
 License: BSD_3_clause + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 8.0.0
 URL: https://spina.sourceforge.net
 BugReports: https://sourceforge.net/p/spina/bugs/
 Depends: R (>= 3.5)
@@ -32,3 +31,4 @@ Author: Johannes W. Dietrich [aut, cph, cre] (ORCID:
   Eleni Karamitrou [ctb] (ORCID: <https://orcid.org/0009-0002-3539-2035>),
   Bernhard O. Boehm [ctb] (ORCID:
     <https://orcid.org/0000-0002-2706-7710>)
+Config/roxygen2/version: 8.1.2

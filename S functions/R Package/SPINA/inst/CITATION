@@ -4,7 +4,7 @@ bibentry(
   author = "Johannes W. Dietrich, Eleni Karamitrou, Bernhard O. Boehm",
   organization = "Ruhr University of Bochum",
   address = "Bochum, NRW, Germany",
-  year = 2026,
+  year = 2027,
   doi = "10.32614/CRAN.package.SPINA",
   url = "https://spina.sourceforge.net"
 )

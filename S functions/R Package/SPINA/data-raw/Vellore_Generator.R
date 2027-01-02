@@ -4,7 +4,7 @@
 # thyroid and insulin-glucose homeostasis
 # in S, including the implementation in R
 # Version 5.1.1 (Cyclone)
-# Last Change 20261227 by J. W. D.
+# Last Change 20270102 by J. W. D.
 ##########################################
 
 if (Sys.info()[["sysname"]] == "Darwin" | Sys.info()[["machine"]] == "Macintosh")
